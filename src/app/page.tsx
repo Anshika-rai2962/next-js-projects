@@ -1,102 +1,176 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
 import Image from "next/image";
+import { AnimatedButton } from "@/components/ui/AnimatedButton";
+// import { FeatureCard } from "@/components/FeatureCard";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="py-0">
+      <section className="full-bleed">
+        <div className="relative bg-black py-16 text-center md:py-24">
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_60%)]" />
+          {/* Nav removed; global fixed Navbar handles navigation */}
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            className="white-glow-bg mx-auto max-w-5xl bg-clip-text text-5xl font-extrabold tracking-tight text-white md:text-8xl"
+            >
+            Master the Art of Music
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            className="mx-auto mt-6 max-w-3xl text-balance text-lg text-white/70"
+            >
+            Dive into our comprehensive music courses and transform your musical journey today. Whether you are a beginner or looking to refine your skills, join us to unlock your true potential.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-10 flex items-center justify-center gap-4"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <AnimatedButton href="/courses">Explore Courses</AnimatedButton>
+          </motion.div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Section 2: Featured Courses */}
+      <section id="get-started" className="full-bleed mt-20 px-4 md:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-6 text-center text-sm tracking-wider text-teal-300">FEATURED COURSES</p>
+          <h2 className="text-center text-4xl font-bold md:text-6xl">Learn With the Best</h2>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            "Understanding Music Theory",
+            "The Art of Songwriting",
+            "Mastering Your Instrument",
+            "Production Essentials",
+            "Live Performance Techniques",
+            "Digital Music Marketing",
+          ].map((title) => (
+            <div key={title} className="glow-card glow-animated p-6">
+              <h3 className="text-xl font-semibold">{title}</h3>
+              <p className="mt-2 text-white/70">Brief overview of the course content and outcomes.</p>
+              <div className="mt-6"><AnimatedButton href="/courses">Learn more</AnimatedButton></div>
+            </div>
+          ))}
+        </div>
+        <div className="h-6" />
+      </section>
+
+      {/* Section 3: Testimonials */}
+      <section className="full-bleed mt-20 px-4 md:px-8">
+        <div className="mx-auto max-w-7xl rounded-3xl bg-[#0f172a] p-10 grid-bg">
+          <h2 className="text-center text-3xl font-bold md:text-5xl">Hear Our Harmony: Voices of Success</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="glow-card p-6">
+              <p className="text-white/80">The community and support here are unmatched. I have grown as a performer.</p>
+              <p className="mt-4 text-sm text-white/60">Samantha Lee · Piano Student</p>
+            </div>
+            <div className="glow-card p-6">
+              <p className="text-white/80">This school gave me confidence to take my singing to the next level.</p>
+              <p className="mt-4 text-sm text-white/60">Michael Chen · Vocal Student</p>
+            </div>
+            <div className="glow-card p-6">
+              <p className="text-white/80">Matched me with a teacher who truly understands my goals.</p>
+              <p className="mt-4 text-sm text-white/60">Emily Taylor · Violin Student</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Meet Our Instructors (avatars) */}
+      <section className="full-bleed mt-20 px-4 md:px-8 text-center">
+        <div className="mx-auto max-w-7xl">
+          <div className="wave-wrap">
+            <div className="wave" />
+            <div className="wave wave2" />
+          </div>
+          <h2 className="text-4xl font-bold md:text-6xl">Meet Our Instructors</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/70">Discover the talented professionals who will guide your musical journey</p>
+          <div className="mt-8 flex justify-center gap-4">
+          {[
+            { src: "/assest/person1.jpg", alt: "Instructor 1" },
+            { src: "/assest/person2.jpeg", alt: "Instructor 2" },
+            { src: "/assest/person3.jpeg", alt: "Instructor 3" },
+            { src: "/assest/person4.jpeg", alt: "Instructor 4" },
+            { src: "/assest/person5.jpeg", alt: "Instructor 5" },
+          ].map((p) => (
+            <span key={p.src} className="inline-flex h-16 w-16 items-center justify-center overflow-hidden rounded-full ring-2 ring-white/40">
+              <Image src={p.src} alt={p.alt} width={64} height={64} className="h-full w-full object-cover" />
+            </span>
+          ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Featured Webinars grid */}
+      <section className="full-bleed mt-20 px-4 md:px-8">
+        <div className="mx-auto max-w-7xl rounded-3xl bg-[#0f172a] p-10">
+          <p className="mb-3 text-center text-sm tracking-wider text-emerald-400">FEATURED WEBINARS</p>
+          <h2 className="text-center text-3xl font-bold md:text-5xl">Enhance Your Musical Journey</h2>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {['Understanding Music Theory','The Art of Songwriting','Mastering Your Instrument','Production Essentials','Live Performance Techniques','Digital Music Marketing'].map((t)=> (
+              <div key={t} className="glow-card glow-animated p-6">
+                <h3 className="text-xl font-semibold">{t}</h3>
+                <p className="mt-2 text-white/70">Brief overview of the session topic and outcomes.</p>
+                <div className="mt-6"><AnimatedButton href="/courses">Learn more</AnimatedButton></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: CTA banner */}
+      <section className="full-bleed mt-20 px-4 md:px-8">
+        <div className="mx-auto max-w-7xl rounded-3xl bg-black/60 p-12 text-center">
+          <h3 className="text-3xl font-bold md:text-4xl">Ready to Start Your Journey?</h3>
+          <p className="mx-auto mt-3 max-w-2xl text-white/70">Join thousands of students learning with industry-leading instructors.</p>
+          <div className="mt-6 flex justify-center"><AnimatedButton href="/courses">View All Courses</AnimatedButton></div>
+        </div>
+      </section>
+
+      {/* Footer (as per image) */}
+      <footer className="full-bleed mt-24 border-t border-white/10 bg-black px-6 py-14">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-4">
+          <div>
+            <h4 className="text-lg font-semibold">About Us</h4>
+            <p className="mt-3 text-white/70">Music School is a premier institution dedicated to teaching the art and science of music.</p>
+          </div>
+          <div>
+            <h4 className="text-lg font-semibold">Quick Links</h4>
+            <ul className="mt-3 space-y-2 text-white/80">
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/courses">Courses</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-lg font-semibold">Follow Us</h4>
+            <ul className="mt-3 space-y-2 text-white/80">
+              <li>Facebook</li>
+              <li>Twitter</li>
+              <li>Instagram</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-lg font-semibold">Contact Us</h4>
+            <ul className="mt-3 space-y-2 text-white/80">
+              <li>New Delhi, India</li>
+              <li>Email: info@musicschool.com</li>
+              <li>Phone: (123) 456-7890</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mx-auto mt-10 max-w-7xl text-center text-sm text-white/60">© 2024 Music School. All rights reserved.</p>
       </footer>
     </div>
   );
